@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 0 0% 96%;
+
+    --card: 220 18% 11%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 220 18% 11%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 145 72% 50%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 16% 16%;
+    --secondary-foreground: 0 0% 86%;
+
+    --muted: 220 14% 14%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 220 16% 16%;
+    --accent-foreground: 0 0% 96%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 96%;
+
+    --border: 220 14% 18%;
+    --input: 220 14% 18%;
+    --ring: 145 72% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 18% 9%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 145 72% 50%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 16% 16%;
+    --sidebar-accent-foreground: 0 0% 86%;
+    --sidebar-border: 220 14% 18%;
+    --sidebar-ring: 145 72% 50%;
+
+    /* Custom tokens */
+    --success: 145 72% 50%;
+    --warning: 40 95% 60%;
+    --info: 210 90% 60%;
+    --live-pulse: 145 72% 50%;
+    --hub-active: 145 72% 50%;
+    --hub-inactive: 220 10% 35%;
+    --queue-open: 145 72% 50%;
+    --queue-full: 40 95% 60%;
+    --queue-locked: 210 90% 60%;
+    --queue-departed: 220 10% 55%;
+    --captain-badge: 40 95% 60%;
+  }
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+
+  /* Hide scrollbar in popover/select/dropdown overlays */
+  [data-radix-popper-content-wrapper] *::-webkit-scrollbar,
+  [data-radix-select-viewport]::-webkit-scrollbar {
+    display: none;
+  }
+
+  [data-radix-popper-content-wrapper] *,
+  [data-radix-select-viewport] {
+    scrollbar-width: none;
+  }
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.leaflet-container {
+  background: #1a1a2e !important;
+}
+.leaflet-tile-pane {
+  background: #1a1a2e;
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card rounded-2xl;
+  }
+
+  .top-safe {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+
+  .bottom-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

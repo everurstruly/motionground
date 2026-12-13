@@ -1,0 +1,7 @@
+{
+  "name": "Motiongrounds",
+  "description": "Organize campus logistics. Split private rides with fellow students. Discover campus businesses via QR codes.",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
